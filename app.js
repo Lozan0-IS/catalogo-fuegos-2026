@@ -95,6 +95,7 @@
   function reveal(){document.querySelectorAll(".card:not(.in)").forEach(c=>io?io.observe(c):c.classList.add("in"));}
 
   function change(id, d){
+    $("sent").hidden=true;
     cart[id] = Math.max(0,(cart[id]||0)+d);
     if(!cart[id]) delete cart[id];
     save();
@@ -124,7 +125,7 @@
     const keys=Object.keys(cart);
     $("items").innerHTML = keys.length ? keys.map(k=>{const p=byId[k];return `<div class="it">
       ${p.foto?`<img src="${p.foto}" alt="">`:`<div class="nf"></div>`}
-      <div><h4>${p.nombre}</h4><small>${p.contenido} · ${fmt(p.precio)} c/u</small></div>
+      <div><h4>${p.nombre}</h4><small>${p.contenido} · ${fmt(p.precio)} c/u</small><b class="ls">${fmt(p.precio*cart[k])}</b></div>
       <div class="qty"><button data-dec="${k}" aria-label="Quitar uno">−</button><span>${cart[k]}</span><button data-inc="${k}" aria-label="Agregar uno">+</button></div>
     </div>`}).join("") : `<p class="empty">Todavía no has agregado nada.</p>`;
     $("send").disabled = !n;
@@ -149,6 +150,11 @@
     sc.dataset.cfBeacon=JSON.stringify({token:C.cloudflareToken});document.head.appendChild(sc);$("privNote").hidden=false;
   }
 
+  $("clearCart").onclick=()=>{cart={};save();$("sent").hidden=true;render();close();};
+  const tt=$("toTop");
+  addEventListener("scroll",()=>{tt.hidden=scrollY<1400;},{passive:true});
+  tt.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+
   // send order
   $("send").onclick=()=>{
     const name=$("fName").value.trim(), ent=$("fEnt").value, dir=$("fDir").value.trim();
@@ -166,7 +172,9 @@
     m += `\n*Pago:* ${$("fPago").value}`;
     const nota=$("fNota").value.trim(); if(nota) m+=`\n*Nota:* ${nota}`;
     m += `\n\nConfirmo que soy mayor de 18 años.`;
-    window.open("https://wa.me/"+C.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(m),"_blank","noopener");
+    const url="https://wa.me/"+C.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(m);
+    window.open(url,"_blank","noopener");
+    $("reopen").href=url; $("sent").hidden=false; $("sent").scrollIntoView({block:"nearest"});
   };
 
   render();
