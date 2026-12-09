@@ -7,6 +7,8 @@ window.CONFIG = {
   nombreNegocio: "Fuegos 2026",
   // Zona donde entregas (sale en el aviso de arriba). Déjalo "" para no mostrarlo.
   zonaEntrega: "",
+  // Token de Cloudflare Web Analytics (para contar visitas, sin cookies). Déjalo "" para no contar nada.
+  cloudflareToken: "",
 
 
 

@@ -4,7 +4,7 @@
   const CATS = [
     {id:"pequenos", c:"Pequeños", t:"Pequeños y para la familia", s:"Cebollitas, triangulitos, volcanes, varillas y más."},
     {id:"cajas-chicas", c:"8–19 tiros", t:"Cajas de 8 a 19 tiros", s:"Buenas para empezar o completar el combo."},
-    {id:"cajas-medianas", c:"25–49 tiros", t:"Cajas de 25 a 49 tiros", s:"Las más pedidas para la noche del 24 y el 31."},
+    {id:"cajas-medianas", c:"25–49 tiros", t:"Cajas de 25 a 49 tiros", s:"Para la noche del 24 y el 31."},
     {id:"cajas-grandes", c:"Grandes", t:"Cajas grandes y gigantes", s:"60 a 120 tiros y cajas gigantes de efecto alto."},
     {id:"show", c:"Shows", t:"Shows completos", s:"De 150 a 500 tiros para cerrar el año en grande."}
   ];
@@ -52,6 +52,18 @@
     const c=cur(p);
     return `${p.variantes?"":`<div class="cont">${c.contenido}</div>`}<div class="row"><div class="price">${fmt(c.precio)}</div><div data-ctl="${c.id}">${qtyCtl(c.id)}</div></div>`;
   }
+  // categorías visuales
+  const TL={pequenos:"Pequeños","cajas-chicas":"8 a 19 tiros","cajas-medianas":"25 a 49 tiros","cajas-grandes":"Grandes y gigantes",show:"Shows completos"};
+  $("tiles").innerHTML = CATS.map(c=>{
+    const l=P.filter(p=>p.cat===c.id), f=l.find(p=>p.foto), min=Math.min(...l.map(p=>p.variantes?Math.min(...p.variantes.map(v=>v.precio)):p.precio));
+    return `<button class="tile" data-tile="${c.id}">${f?`<img src="${f.foto}" alt="" width="400" height="400" loading="lazy" decoding="async">`:""}<span><b>${TL[c.id]}</b><small>${l.length} productos<br>desde <i>${fmt(min)}</i></small></span></button>`;
+  }).join("");
+  $("tiles").addEventListener("click",e=>{
+    const t=e.target.closest("[data-tile]"); if(!t) return;
+    chips.querySelector(`[data-c="${t.dataset.tile}"]`).click();
+    const top=$("catalog").getBoundingClientRect().top+scrollY-128;
+    scrollTo({top,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  });
   const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 
   let imgN=0;
@@ -130,6 +142,12 @@
 
   $("fEnt").addEventListener("change",()=>{$("lDir").textContent=$("fEnt").value==="Recoger"?"Dirección o sector (opcional)":"Dirección o sector";});
   if(C.whatsapp&&!/X/.test(C.whatsapp)){$("waLink").href="https://wa.me/"+C.whatsapp.replace(/\D/g,"");}else{$("waLink").hidden=true;}
+
+  // visitas (Cloudflare Web Analytics, solo si hay token)
+  if(C.cloudflareToken){
+    const sc=document.createElement("script");sc.defer=true;sc.src="https://static.cloudflareinsights.com/beacon.min.js";
+    sc.dataset.cfBeacon=JSON.stringify({token:C.cloudflareToken});document.head.appendChild(sc);$("privNote").hidden=false;
+  }
 
   // send order
   $("send").onclick=()=>{
