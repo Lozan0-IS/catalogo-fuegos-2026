@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lozan0-is.github.io/catalogo-fuegos-2026/sitemap.xml
