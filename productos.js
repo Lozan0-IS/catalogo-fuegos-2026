@@ -426,6 +426,14 @@ window.PRODUCTOS = [
   "foto": "img/p41.webp"
  },
  {
+  "id": "c138-london",
+  "nombre": "Caja 138 tiros London (cruzada, alta)",
+  "cat": "cajas-grandes",
+  "contenido": "138 tiros",
+  "precio": 30500,
+  "foto": "img/p78.webp"
+ },
+ {
   "id": "c150-nightwolf",
   "nombre": "Caja 150 tiros Night Wolf (alta)",
   "cat": "show",
@@ -448,6 +456,14 @@ window.PRODUCTOS = [
   "contenido": "200 tiros",
   "precio": 37500,
   "foto": "img/p47.webp"
+ },
+ {
+  "id": "c200-titan",
+  "nombre": "Caja 200 tiros Titán (combinada)",
+  "cat": "show",
+  "contenido": "200 tiros",
+  "precio": 39500,
+  "foto": "img/p79.webp"
  },
  {
   "id": "c500-killer",
