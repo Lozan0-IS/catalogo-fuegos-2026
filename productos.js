@@ -19,7 +19,8 @@ window.PRODUCTOS = [
     "etiqueta": "40 u.",
     "precio": 600
    }
-  ]
+  ],
+  "agotado": true
  },
  {
   "id": "bolita",
@@ -39,7 +40,8 @@ window.PRODUCTOS = [
     "etiqueta": "40 u.",
     "precio": 600
    }
-  ]
+  ],
+  "agotado": true
  },
  {
   "id": "misil-25",
@@ -47,7 +49,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "1 unidad",
   "precio": 350,
-  "foto": "img/p02.webp"
+  "foto": "img/p02.webp",
+  "agotado": true
  },
  {
   "id": "huevo-dragon",
@@ -73,7 +76,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "1 unidad",
   "precio": 750,
-  "foto": "img/p04.webp"
+  "foto": "img/p04.webp",
+  "agotado": true
  },
  {
   "id": "avecita",
@@ -117,7 +121,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "3 unidades",
   "precio": 650,
-  "foto": "img/p16.webp"
+  "foto": "img/p16.webp",
+  "agotado": true
  },
  {
   "id": "carrito-loco",
@@ -125,7 +130,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "2 unidades",
   "precio": 1000,
-  "foto": "img/p10.webp"
+  "foto": "img/p10.webp",
+  "agotado": true
  },
  {
   "id": "perrito",
@@ -133,7 +139,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "1 unidad",
   "precio": 400,
-  "foto": "img/p19.webp"
+  "foto": "img/p19.webp",
+  "agotado": true
  },
  {
   "id": "fosforito",
@@ -141,7 +148,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "600 unidades",
   "precio": 1000,
-  "foto": "img/p27.webp"
+  "foto": "img/p27.webp",
+  "agotado": true
  },
  {
   "id": "pata-gallina",
@@ -149,7 +157,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "100 unidades",
   "precio": 800,
-  "foto": "img/p15.webp"
+  "foto": "img/p15.webp",
+  "agotado": true
  },
  {
   "id": "misil-100",
@@ -157,7 +166,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "1 unidad",
   "precio": 1300,
-  "foto": "img/p11.webp"
+  "foto": "img/p11.webp",
+  "agotado": true
  },
  {
   "id": "tanque",
@@ -165,7 +175,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "1 unidad",
   "precio": 400,
-  "foto": "img/p09.webp"
+  "foto": "img/p09.webp",
+  "agotado": true
  },
  {
   "id": "magic-ball",
@@ -182,7 +193,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "200 unidades",
   "precio": 800,
-  "foto": "img/p17.webp"
+  "foto": "img/p17.webp",
+  "agotado": true
  },
  {
   "id": "cebollita-pop",
@@ -190,7 +202,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "50 unidades",
   "precio": 250,
-  "foto": "img/p20.webp"
+  "foto": "img/p20.webp",
+  "agotado": true
  },
  {
   "id": "space-x",
@@ -207,7 +220,8 @@ window.PRODUCTOS = [
   "cat": "pequenos",
   "contenido": "72 unidades",
   "precio": 2000,
-  "foto": "img/p06.webp"
+  "foto": "img/p06.webp",
+  "agotado": true
  },
  {
   "id": "thunder-daddy",
