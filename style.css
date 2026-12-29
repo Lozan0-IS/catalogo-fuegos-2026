@@ -285,7 +285,7 @@ dialog.lb[open]{display:grid;place-items:center;grid-template-rows:1fr auto}
 /* categorías */
 .tiles{padding-top:56px;padding-bottom:8px}
 .tiles h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:500;letter-spacing:-.025em;margin-bottom:20px}
-.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .tile{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--s1);color:var(--txt);text-align:left;padding:0;display:block;isolation:isolate}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s var(--ease)}
 .tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(6,7,11,.94) 8%,rgba(6,7,11,.25) 60%,transparent)}
@@ -294,7 +294,7 @@ dialog.lb[open]{display:grid;place-items:center;grid-template-rows:1fr auto}
 .tile small{color:#c3c7d4;font-size:.8rem}
 .tile small i{font-style:normal;color:var(--gold2)}
 @media (hover:hover){.tile:hover{border-color:rgba(233,185,73,.45)}.tile:hover img{transform:scale(1.06)}}
-@media (max-width:900px){.tgrid{grid-template-columns:repeat(2,1fr);gap:12px}.tiles{padding-top:40px}}
+@media (max-width:900px){.tgrid{grid-template-columns:repeat(2,1fr);gap:12px}.tile:last-child{grid-column:1/-1;aspect-ratio:16/9}.tiles{padding-top:40px}}
 @media (prefers-reduced-motion:reduce){.tile img{transition:none}}
 .priv{margin-top:8px}
 
@@ -314,3 +314,9 @@ dialog.lb[open]{display:grid;place-items:center;grid-template-rows:1fr auto}
 .totop:hover{border-color:var(--gold);color:var(--gold2)}
 @media (min-width:641px){.totop{right:24px;bottom:24px}}
 @media (max-width:640px){.steps{display:grid;gap:8px;border-top-color:var(--line)}}
+
+/* agotado */
+.card.sold .ph img{filter:grayscale(.85) brightness(.55)}
+.card.sold h3,.card.sold .price,.card.sold .cont{opacity:.55}
+.stamp{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%) rotate(-14deg);padding:6px 16px;border:3px solid #ff5a4d;border-radius:6px;color:#ff5a4d;background:rgba(6,7,11,.55);font:800 clamp(1.1rem,3.2vw,1.55rem)/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
+.soldtag{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line2);border-radius:999px;color:#c3c7d4;font-size:.85rem;font-weight:600}

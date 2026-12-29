@@ -2,6 +2,268 @@
 // Para quitar un producto, borra su bloque. Si un producto tiene "variantes", cada una lleva su propio precio. Fotos en la carpeta img/.
 window.PRODUCTOS = [
  {
+  "id": "triangulito",
+  "nombre": "Triangulito",
+  "cat": "pequenos",
+  "foto": "img/p01.webp",
+  "variantes": [
+   {
+    "id": "triangulito-50",
+    "contenido": "Paquete de 50 unidades",
+    "etiqueta": "50 u.",
+    "precio": 650
+   },
+   {
+    "id": "triangulito-40",
+    "contenido": "Paquete de 40 unidades",
+    "etiqueta": "40 u.",
+    "precio": 600
+   }
+  ]
+ },
+ {
+  "id": "bolita",
+  "nombre": "Bolita Fútbol",
+  "cat": "pequenos",
+  "foto": "img/p03.webp",
+  "variantes": [
+   {
+    "id": "bolita-50",
+    "contenido": "Paquete de 50 unidades",
+    "etiqueta": "50 u.",
+    "precio": 650
+   },
+   {
+    "id": "bolita-40",
+    "contenido": "Paquete de 40 unidades",
+    "etiqueta": "40 u.",
+    "precio": 600
+   }
+  ]
+ },
+ {
+  "id": "misil-25",
+  "nombre": "Mini pila / Misil 25 tiros",
+  "cat": "pequenos",
+  "contenido": "1 unidad",
+  "precio": 350,
+  "foto": "img/p02.webp"
+ },
+ {
+  "id": "huevo-dragon",
+  "nombre": "Huevo de Dragón",
+  "cat": "pequenos",
+  "contenido": "Caja",
+  "precio": 1800,
+  "foto": "img/p08.webp",
+  "agotado": true
+ },
+ {
+  "id": "varilla-pito",
+  "nombre": "Varilla Pito",
+  "cat": "pequenos",
+  "contenido": "144 unidades",
+  "precio": 1600,
+  "foto": "img/p05.webp",
+  "agotado": true
+ },
+ {
+  "id": "volcan",
+  "nombre": "Fontana Volcán",
+  "cat": "pequenos",
+  "contenido": "1 unidad",
+  "precio": 750,
+  "foto": "img/p04.webp"
+ },
+ {
+  "id": "avecita",
+  "nombre": "Avecita pequeña",
+  "cat": "pequenos",
+  "contenido": "12 unidades",
+  "precio": 200,
+  "foto": "img/p13.webp",
+  "agotado": true
+ },
+ {
+  "id": "aviones",
+  "nombre": "Aviones Bumble Bees",
+  "cat": "pequenos",
+  "contenido": "12 unidades",
+  "precio": 200,
+  "foto": "img/p07.webp",
+  "agotado": true
+ },
+ {
+  "id": "color-flower",
+  "nombre": "Color Flower",
+  "cat": "pequenos",
+  "contenido": "20 unidades",
+  "precio": 650,
+  "foto": "img/p18.webp",
+  "agotado": true
+ },
+ {
+  "id": "happy-boom",
+  "nombre": "Happy Boom",
+  "cat": "pequenos",
+  "contenido": "6 unidades",
+  "precio": 350,
+  "foto": "img/p21.webp",
+  "agotado": true
+ },
+ {
+  "id": "buzz-bang",
+  "nombre": "Buzz Bang amarillo",
+  "cat": "pequenos",
+  "contenido": "3 unidades",
+  "precio": 650,
+  "foto": "img/p16.webp"
+ },
+ {
+  "id": "carrito-loco",
+  "nombre": "Carritos Locos",
+  "cat": "pequenos",
+  "contenido": "2 unidades",
+  "precio": 1000,
+  "foto": "img/p10.webp"
+ },
+ {
+  "id": "perrito",
+  "nombre": "Perrito Travieso",
+  "cat": "pequenos",
+  "contenido": "1 unidad",
+  "precio": 400,
+  "foto": "img/p19.webp"
+ },
+ {
+  "id": "fosforito",
+  "nombre": "Fosforito Rojo",
+  "cat": "pequenos",
+  "contenido": "600 unidades",
+  "precio": 1000,
+  "foto": "img/p27.webp"
+ },
+ {
+  "id": "pata-gallina",
+  "nombre": "Pata de Gallina",
+  "cat": "pequenos",
+  "contenido": "100 unidades",
+  "precio": 800,
+  "foto": "img/p15.webp"
+ },
+ {
+  "id": "misil-100",
+  "nombre": "Misil 100 tiros",
+  "cat": "pequenos",
+  "contenido": "1 unidad",
+  "precio": 1300,
+  "foto": "img/p11.webp"
+ },
+ {
+  "id": "tanque",
+  "nombre": "Tanque de Guerra",
+  "cat": "pequenos",
+  "contenido": "1 unidad",
+  "precio": 400,
+  "foto": "img/p09.webp"
+ },
+ {
+  "id": "magic-ball",
+  "nombre": "Magic Ball (vela romana grande)",
+  "cat": "pequenos",
+  "contenido": "1 unidad",
+  "precio": 2900,
+  "foto": "img/p12.webp",
+  "agotado": true
+ },
+ {
+  "id": "cebollita-grande",
+  "nombre": "Cebollita grande",
+  "cat": "pequenos",
+  "contenido": "200 unidades",
+  "precio": 800,
+  "foto": "img/p17.webp"
+ },
+ {
+  "id": "cebollita-pop",
+  "nombre": "Cebollita Pop Pop",
+  "cat": "pequenos",
+  "contenido": "50 unidades",
+  "precio": 250,
+  "foto": "img/p20.webp"
+ },
+ {
+  "id": "space-x",
+  "nombre": "Varilla Space X",
+  "cat": "pequenos",
+  "contenido": "21 unidades",
+  "precio": 11000,
+  "foto": "img/p14.webp",
+  "agotado": true
+ },
+ {
+  "id": "trompo",
+  "nombre": "Trompos",
+  "cat": "pequenos",
+  "contenido": "72 unidades",
+  "precio": 2000,
+  "foto": "img/p06.webp"
+ },
+ {
+  "id": "thunder-daddy",
+  "nombre": "Súper Thunder Daddy",
+  "cat": "pequenos",
+  "contenido": "1 unidad",
+  "precio": 650,
+  "foto": null,
+  "agotado": true
+ },
+ {
+  "id": "metralleta-500",
+  "nombre": "Metralleta 500 tiros",
+  "cat": "pequenos",
+  "contenido": "1 unidad",
+  "precio": 2200,
+  "foto": null,
+  "agotado": true
+ },
+ {
+  "id": "metralleta-16",
+  "nombre": "Metralleta 16 tiros",
+  "cat": "pequenos",
+  "contenido": "1 unidad",
+  "precio": 2000,
+  "foto": null,
+  "agotado": true
+ },
+ {
+  "id": "pirata",
+  "nombre": "Pirata",
+  "cat": "pequenos",
+  "contenido": "1 unidad",
+  "precio": 250,
+  "foto": null,
+  "agotado": true
+ },
+ {
+  "id": "mariposa",
+  "nombre": "Mariposa grande",
+  "cat": "pequenos",
+  "contenido": "1 unidad",
+  "precio": 800,
+  "foto": null,
+  "agotado": true
+ },
+ {
+  "id": "c8-grande",
+  "nombre": "Caja 8 tiros Grande",
+  "cat": "cajas-chicas",
+  "contenido": "8 tiros",
+  "precio": 1600,
+  "foto": "img/p66.webp",
+  "agotado": true
+ },
+ {
   "id": "c16-overlord",
   "nombre": "Caja 16 tiros Overlord",
   "cat": "cajas-chicas",
@@ -40,6 +302,15 @@ window.PRODUCTOS = [
   "contenido": "16 tiros",
   "precio": 3500,
   "foto": "img/p62.webp"
+ },
+ {
+  "id": "c19-sniper",
+  "nombre": "Caja 19 tiros Sniper",
+  "cat": "cajas-chicas",
+  "contenido": "19 tiros",
+  "precio": 2400,
+  "foto": "img/p24.webp",
+  "agotado": true
  },
  {
   "id": "c19-american",
@@ -104,6 +375,15 @@ window.PRODUCTOS = [
   "contenido": "25 tiros",
   "precio": 6600,
   "foto": "img/p64.webp"
+ },
+ {
+  "id": "c25-serenade",
+  "nombre": "Caja 25 tiros Serenade (alta)",
+  "cat": "cajas-medianas",
+  "contenido": "25 tiros",
+  "precio": 7300,
+  "foto": "img/p35.webp",
+  "agotado": true
  },
  {
   "id": "c25-gods",
@@ -202,6 +482,15 @@ window.PRODUCTOS = [
   "foto": "img/p49.webp"
  },
  {
+  "id": "c48-wizard",
+  "nombre": "Caja 48 tiros Wizardkill",
+  "cat": "cajas-medianas",
+  "contenido": "48 tiros",
+  "precio": 13500,
+  "foto": "img/p70.webp",
+  "agotado": true
+ },
+ {
   "id": "c49-galaxy",
   "nombre": "Caja 49 tiros Galaxy",
   "cat": "cajas-medianas",
@@ -232,6 +521,15 @@ window.PRODUCTOS = [
   "contenido": "49 tiros",
   "precio": 14500,
   "foto": "img/p53.webp"
+ },
+ {
+  "id": "c60-after",
+  "nombre": "Caja 60 tiros After Party (cruzada)",
+  "cat": "cajas-grandes",
+  "contenido": "60 tiros",
+  "precio": 15000,
+  "foto": "img/p32.webp",
+  "agotado": true
  },
  {
   "id": "c70-supercakes",
@@ -336,6 +634,24 @@ window.PRODUCTOS = [
   "contenido": "200 tiros",
   "precio": 39500,
   "foto": "img/p79.webp"
+ },
+ {
+  "id": "c228-mega",
+  "nombre": "Caja 228 tiros Mega Show (cruzada)",
+  "cat": "show",
+  "contenido": "228 tiros",
+  "precio": 42000,
+  "foto": "img/p38.webp",
+  "agotado": true
+ },
+ {
+  "id": "c300-crazy",
+  "nombre": "Caja 300 tiros Crazy Shows",
+  "cat": "show",
+  "contenido": "300 tiros",
+  "precio": 43000,
+  "foto": "img/p74.webp",
+  "agotado": true
  },
  {
   "id": "c500-killer",

@@ -2,7 +2,8 @@
   const C = window.CONFIG || {};
   const P = window.PRODUCTOS || [];
   const CATS = [
-    {id:"cajas-chicas", c:"16–19 tiros", t:"Cajas de 16 a 19 tiros", s:"Buenas para empezar o completar el combo."},
+    {id:"pequenos", c:"Pequeños", t:"Pequeños y para la familia", s:"Cebollitas, triangulitos, volcanes, varillas y más."},
+    {id:"cajas-chicas", c:"8–19 tiros", t:"Cajas de 8 a 19 tiros", s:"Buenas para empezar o completar el combo."},
     {id:"cajas-medianas", c:"25–49 tiros", t:"Cajas de 25 a 49 tiros", s:"Para la noche del 24 y el 31."},
     {id:"cajas-grandes", c:"Grandes", t:"Cajas grandes y gigantes", s:"De 25 a 138 tiros, con cajas gigantes de efecto alto."},
     {id:"show", c:"Shows", t:"Shows completos", s:"De 150 a 500 tiros para cerrar el año en grande."}
@@ -24,7 +25,7 @@
   // cart state (localStorage is optional)
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem("fw-cart") || "{}") || {}; } catch(e) { cart = {}; }
-  for (const k in cart) if (!byId[k]) delete cart[k];
+  for (const k in cart) if (!byId[k]||byId[k].agotado) delete cart[k];
   const save = () => { try { localStorage.setItem("fw-cart", JSON.stringify(cart)); } catch(e){} };
 
   // filters
@@ -49,12 +50,13 @@
   }
   function dyn(p){
     const c=cur(p);
+    if(p.agotado) return `${p.variantes?"":`<div class="cont">${c.contenido}</div>`}<div class="row"><div class="price">${fmt(c.precio)}</div><span class="soldtag">Agotado</span></div>`;
     return `${p.variantes?"":`<div class="cont">${c.contenido}</div>`}<div class="row"><div class="price">${fmt(c.precio)}</div><div data-ctl="${c.id}">${qtyCtl(c.id)}</div></div>`;
   }
   // categorías visuales
-  const TL={"cajas-chicas":"16 a 19 tiros","cajas-medianas":"25 a 49 tiros","cajas-grandes":"Grandes y gigantes",show:"Shows completos"};
+  const TL={pequenos:"Pequeños","cajas-chicas":"8 a 19 tiros","cajas-medianas":"25 a 49 tiros","cajas-grandes":"Grandes y gigantes",show:"Shows completos"};
   $("tiles").innerHTML = CATS.map(c=>{
-    const l=P.filter(p=>p.cat===c.id), f=l.find(p=>p.foto), min=Math.min(...l.map(p=>p.variantes?Math.min(...p.variantes.map(v=>v.precio)):p.precio));
+    const l=P.filter(p=>p.cat===c.id), f=l.find(p=>p.foto&&!p.agotado), min=Math.min(...l.filter(p=>!p.agotado).map(p=>p.variantes?Math.min(...p.variantes.map(v=>v.precio)):p.precio));
     return `<button class="tile" data-tile="${c.id}">${f?`<img src="${f.foto}" alt="" width="400" height="400" loading="lazy" decoding="async">`:""}<span><b>${TL[c.id]}</b><small>${l.length} productos<br>desde <i>${fmt(min)}</i></small></span></button>`;
   }).join("");
   $("tiles").addEventListener("click",e=>{
@@ -76,10 +78,11 @@
       let list = P.filter(p=>p.cat===c.id && (!q || norm(p.nombre+" "+(p.variantes?p.variantes.map(v=>v.contenido).join(" "):p.contenido)).includes(q)));
       if (sort==="asc") list.sort((a,b)=>cur(a).precio-cur(b).precio);
       if (sort==="desc") list.sort((a,b)=>cur(b).precio-cur(a).precio);
+      list.sort((x,y)=>!!x.agotado-!!y.agotado);
       if (!list.length) return;
       html += `<section class="cat" id="${c.id}"><header><h2>${c.t}</h2><span class="n">${list.length}</span></header><p class="sub">${c.s}</p><div class="grid">` +
-        list.map((p,i)=>`<article class="card" style="--i:${Math.min(i%8,7)}">
-          <div class="ph">${/tiros/.test(p.contenido||"")?`<span class="badge">${p.contenido}</span>`:""}${p.foto?`<button class="zoom" data-zoom="${p.foto}" data-cap="${p.nombre}" aria-label="Ampliar foto de ${p.nombre}"><img src="${p.foto}" alt="${p.nombre}${p.variantes?"":" · "+p.contenido}" width="400" height="400" ${imgN++<4?(imgN===1?'fetchpriority="high"':""):'loading="lazy"'} decoding="async"></button>`:NOFOTO}</div>
+        list.map((p,i)=>`<article class="card${p.agotado?" sold":""}" style="--i:${Math.min(i%8,7)}">
+          <div class="ph">${p.agotado?`<span class="stamp" aria-hidden="true">Sold out</span>`:""}${/tiros/.test(p.contenido||"")?`<span class="badge">${p.contenido}</span>`:""}${p.foto?`<button class="zoom" data-zoom="${p.foto}" data-cap="${p.nombre}" aria-label="Ampliar foto de ${p.nombre}"><img src="${p.foto}" alt="${p.nombre}${p.variantes?"":" · "+p.contenido}" width="400" height="400" ${imgN++<4?(imgN===1?'fetchpriority="high"':""):'loading="lazy"'} decoding="async"></button>`:NOFOTO}</div>
           <div class="info"><h3>${p.nombre}</h3>
           ${p.variantes?`<div class="vars" role="radiogroup" aria-label="Presentación de ${p.nombre}">${p.variantes.map(v=>`<button role="radio" aria-checked="${v.id===sel[p.id]}" data-var="${p.id}|${v.id}">${v.etiqueta||v.contenido}</button>`).join("")}</div>`:""}
           <div class="dyn" data-card="${p.id}">${dyn(p)}</div></div>
@@ -108,6 +111,7 @@
     const v=e.target.closest("[data-var]");
     if(v){const [pid,vid]=v.dataset.var.split("|");sel[pid]=vid;const card=v.closest(".card");card.querySelectorAll("[data-var]").forEach(b=>b.setAttribute("aria-checked",b===v));card.querySelector(".dyn").innerHTML=dyn(owner[vid]);return;}
     const t=e.target.closest("[data-add],[data-inc],[data-dec],[data-del]"); if(!t) return;
+    if(t.dataset.add&&byId[t.dataset.add].agotado) return;
     if(t.dataset.add) change(t.dataset.add,1);
     if(t.dataset.inc) change(t.dataset.inc,1);
     if(t.dataset.dec) change(t.dataset.dec,-1);
