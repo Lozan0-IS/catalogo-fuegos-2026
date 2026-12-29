@@ -50,60 +50,12 @@ window.PRODUCTOS = [
   "foto": "img/p02.webp"
  },
  {
-  "id": "huevo-dragon",
-  "nombre": "Huevo de Dragón",
-  "cat": "pequenos",
-  "contenido": "Caja",
-  "precio": 1800,
-  "foto": "img/p08.webp"
- },
- {
-  "id": "varilla-pito",
-  "nombre": "Varilla Pito",
-  "cat": "pequenos",
-  "contenido": "144 unidades",
-  "precio": 1600,
-  "foto": "img/p05.webp"
- },
- {
   "id": "volcan",
   "nombre": "Fontana Volcán",
   "cat": "pequenos",
   "contenido": "1 unidad",
   "precio": 750,
   "foto": "img/p04.webp"
- },
- {
-  "id": "avecita",
-  "nombre": "Avecita pequeña",
-  "cat": "pequenos",
-  "contenido": "12 unidades",
-  "precio": 200,
-  "foto": "img/p13.webp"
- },
- {
-  "id": "aviones",
-  "nombre": "Aviones Bumble Bees",
-  "cat": "pequenos",
-  "contenido": "12 unidades",
-  "precio": 200,
-  "foto": "img/p07.webp"
- },
- {
-  "id": "color-flower",
-  "nombre": "Color Flower",
-  "cat": "pequenos",
-  "contenido": "20 unidades",
-  "precio": 650,
-  "foto": "img/p18.webp"
- },
- {
-  "id": "happy-boom",
-  "nombre": "Happy Boom",
-  "cat": "pequenos",
-  "contenido": "6 unidades",
-  "precio": 350,
-  "foto": "img/p21.webp"
  },
  {
   "id": "buzz-bang",
@@ -162,14 +114,6 @@ window.PRODUCTOS = [
   "foto": "img/p09.webp"
  },
  {
-  "id": "magic-ball",
-  "nombre": "Magic Ball (vela romana grande)",
-  "cat": "pequenos",
-  "contenido": "1 unidad",
-  "precio": 2900,
-  "foto": "img/p12.webp"
- },
- {
   "id": "cebollita-grande",
   "nombre": "Cebollita grande",
   "cat": "pequenos",
@@ -186,68 +130,12 @@ window.PRODUCTOS = [
   "foto": "img/p20.webp"
  },
  {
-  "id": "space-x",
-  "nombre": "Varilla Space X",
-  "cat": "pequenos",
-  "contenido": "21 unidades",
-  "precio": 11000,
-  "foto": "img/p14.webp"
- },
- {
   "id": "trompo",
   "nombre": "Trompos",
   "cat": "pequenos",
   "contenido": "72 unidades",
   "precio": 2000,
   "foto": "img/p06.webp"
- },
- {
-  "id": "thunder-daddy",
-  "nombre": "Súper Thunder Daddy",
-  "cat": "pequenos",
-  "contenido": "1 unidad",
-  "precio": 650,
-  "foto": null
- },
- {
-  "id": "metralleta-500",
-  "nombre": "Metralleta 500 tiros",
-  "cat": "pequenos",
-  "contenido": "1 unidad",
-  "precio": 2200,
-  "foto": null
- },
- {
-  "id": "metralleta-16",
-  "nombre": "Metralleta 16 tiros",
-  "cat": "pequenos",
-  "contenido": "1 unidad",
-  "precio": 2000,
-  "foto": null
- },
- {
-  "id": "pirata",
-  "nombre": "Pirata",
-  "cat": "pequenos",
-  "contenido": "1 unidad",
-  "precio": 250,
-  "foto": null
- },
- {
-  "id": "mariposa",
-  "nombre": "Mariposa grande",
-  "cat": "pequenos",
-  "contenido": "1 unidad",
-  "precio": 800,
-  "foto": null
- },
- {
-  "id": "c8-grande",
-  "nombre": "Caja 8 tiros Grande",
-  "cat": "cajas-chicas",
-  "contenido": "8 tiros",
-  "precio": 1600,
-  "foto": "img/p66.webp"
  },
  {
   "id": "c16-overlord",
@@ -288,14 +176,6 @@ window.PRODUCTOS = [
   "contenido": "16 tiros",
   "precio": 3500,
   "foto": "img/p62.webp"
- },
- {
-  "id": "c19-sniper",
-  "nombre": "Caja 19 tiros Sniper",
-  "cat": "cajas-chicas",
-  "contenido": "19 tiros",
-  "precio": 2400,
-  "foto": "img/p24.webp"
  },
  {
   "id": "c19-american",
@@ -352,14 +232,6 @@ window.PRODUCTOS = [
   "contenido": "25 tiros",
   "precio": 6600,
   "foto": "img/p64.webp"
- },
- {
-  "id": "c25-serenade",
-  "nombre": "Caja 25 tiros Serenade (alta)",
-  "cat": "cajas-medianas",
-  "contenido": "25 tiros",
-  "precio": 7300,
-  "foto": "img/p35.webp"
  },
  {
   "id": "c25-gods",
@@ -458,14 +330,6 @@ window.PRODUCTOS = [
   "foto": "img/p49.webp"
  },
  {
-  "id": "c48-wizard",
-  "nombre": "Caja 48 tiros Wizardkill",
-  "cat": "cajas-medianas",
-  "contenido": "48 tiros",
-  "precio": 13500,
-  "foto": "img/p70.webp"
- },
- {
   "id": "c49-galaxy",
   "nombre": "Caja 49 tiros Galaxy",
   "cat": "cajas-medianas",
@@ -496,14 +360,6 @@ window.PRODUCTOS = [
   "contenido": "49 tiros",
   "precio": 14500,
   "foto": "img/p53.webp"
- },
- {
-  "id": "c60-after",
-  "nombre": "Caja 60 tiros After Party (cruzada)",
-  "cat": "cajas-grandes",
-  "contenido": "60 tiros",
-  "precio": 15000,
-  "foto": "img/p32.webp"
  },
  {
   "id": "c70-supercakes",
@@ -592,22 +448,6 @@ window.PRODUCTOS = [
   "contenido": "200 tiros",
   "precio": 37500,
   "foto": "img/p47.webp"
- },
- {
-  "id": "c228-mega",
-  "nombre": "Caja 228 tiros Mega Show (cruzada)",
-  "cat": "show",
-  "contenido": "228 tiros",
-  "precio": 42000,
-  "foto": "img/p38.webp"
- },
- {
-  "id": "c300-crazy",
-  "nombre": "Caja 300 tiros Crazy Shows",
-  "cat": "show",
-  "contenido": "300 tiros",
-  "precio": 43000,
-  "foto": "img/p74.webp"
  },
  {
   "id": "c500-killer",

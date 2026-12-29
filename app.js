@@ -2,10 +2,10 @@
   const C = window.CONFIG || {};
   const P = window.PRODUCTOS || [];
   const CATS = [
-    {id:"pequenos", c:"Pequeños", t:"Pequeños y para la familia", s:"Cebollitas, triangulitos, volcanes, varillas y más."},
-    {id:"cajas-chicas", c:"8–19 tiros", t:"Cajas de 8 a 19 tiros", s:"Buenas para empezar o completar el combo."},
+    {id:"pequenos", c:"Pequeños", t:"Pequeños y para la familia", s:"Cebollitas, triangulitos, volcanes, misiles y más."},
+    {id:"cajas-chicas", c:"16–19 tiros", t:"Cajas de 16 a 19 tiros", s:"Buenas para empezar o completar el combo."},
     {id:"cajas-medianas", c:"25–49 tiros", t:"Cajas de 25 a 49 tiros", s:"Para la noche del 24 y el 31."},
-    {id:"cajas-grandes", c:"Grandes", t:"Cajas grandes y gigantes", s:"60 a 120 tiros y cajas gigantes de efecto alto."},
+    {id:"cajas-grandes", c:"Grandes", t:"Cajas grandes y gigantes", s:"De 25 a 120 tiros, con cajas gigantes de efecto alto."},
     {id:"show", c:"Shows", t:"Shows completos", s:"De 150 a 500 tiros para cerrar el año en grande."}
   ];
   const NOFOTO = `<div class="nofoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Foto próximamente</div>`;
@@ -53,7 +53,7 @@
     return `${p.variantes?"":`<div class="cont">${c.contenido}</div>`}<div class="row"><div class="price">${fmt(c.precio)}</div><div data-ctl="${c.id}">${qtyCtl(c.id)}</div></div>`;
   }
   // categorías visuales
-  const TL={pequenos:"Pequeños","cajas-chicas":"8 a 19 tiros","cajas-medianas":"25 a 49 tiros","cajas-grandes":"Grandes y gigantes",show:"Shows completos"};
+  const TL={pequenos:"Pequeños","cajas-chicas":"16 a 19 tiros","cajas-medianas":"25 a 49 tiros","cajas-grandes":"Grandes y gigantes",show:"Shows completos"};
   $("tiles").innerHTML = CATS.map(c=>{
     const l=P.filter(p=>p.cat===c.id), f=l.find(p=>p.foto), min=Math.min(...l.map(p=>p.variantes?Math.min(...p.variantes.map(v=>v.precio)):p.precio));
     return `<button class="tile" data-tile="${c.id}">${f?`<img src="${f.foto}" alt="" width="400" height="400" loading="lazy" decoding="async">`:""}<span><b>${TL[c.id]}</b><small>${l.length} productos<br>desde <i>${fmt(min)}</i></small></span></button>`;
