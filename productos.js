@@ -210,6 +210,14 @@ window.PRODUCTOS = [
   "foto": "img/p52.webp"
  },
  {
+  "id": "c25-cake",
+  "nombre": "Caja 25 tiros Cake",
+  "cat": "cajas-medianas",
+  "contenido": "25 tiros",
+  "precio": 4700,
+  "foto": "img/p80.webp"
+ },
+ {
   "id": "c25-thunder",
   "nombre": "Caja 25 tiros Thunder Storm",
   "cat": "cajas-medianas",
