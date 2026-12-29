@@ -320,3 +320,6 @@ dialog.lb[open]{display:grid;place-items:center;grid-template-rows:1fr auto}
 .card.sold h3,.card.sold .price,.card.sold .cont{opacity:.55}
 .stamp{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%) rotate(-14deg);padding:6px 16px;border:3px solid #ff5a4d;border-radius:6px;color:#ff5a4d;background:rgba(6,7,11,.55);font:800 clamp(1.1rem,3.2vw,1.55rem)/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
 .soldtag{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line2);border-radius:999px;color:#c3c7d4;font-size:.85rem;font-weight:600}
+.tile.sold img{filter:grayscale(.85) brightness(.55)}
+.tile>.stamp{left:50%;right:auto;bottom:auto;top:38%;display:block}
+.stamp.inl{position:static;display:inline-block;transform:rotate(-6deg);margin-left:12px;padding:3px 10px;border-width:2px;font-size:.8rem;vertical-align:middle}

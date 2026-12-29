@@ -57,7 +57,7 @@
   const TL={pequenos:"Pequeños","cajas-chicas":"8 a 19 tiros","cajas-medianas":"25 a 49 tiros","cajas-grandes":"Grandes y gigantes",show:"Shows completos"};
   $("tiles").innerHTML = CATS.map(c=>{
     const l=P.filter(p=>p.cat===c.id), f=l.find(p=>p.foto&&!p.agotado)||l.find(p=>p.foto), min=Math.min(...l.filter(p=>!p.agotado).map(p=>p.variantes?Math.min(...p.variantes.map(v=>v.precio)):p.precio));
-    return `<button class="tile" data-tile="${c.id}">${f?`<img src="${f.foto}" alt="" width="400" height="400" loading="lazy" decoding="async">`:""}<span><b>${TL[c.id]}</b><small>${l.length} productos<br>${isFinite(min)?`desde <i>${fmt(min)}</i>`:"<i>Agotado</i>"}</small></span></button>`;
+    return `<button class="tile${isFinite(min)?"":" sold"}" data-tile="${c.id}">${isFinite(min)?"":`<span class="stamp" aria-hidden="true">Sold out</span>`}${f?`<img src="${f.foto}" alt="" width="400" height="400" loading="lazy" decoding="async">`:""}<span><b>${TL[c.id]}</b><small>${l.length} productos<br>${isFinite(min)?`desde <i>${fmt(min)}</i>`:"<i>Agotado</i>"}</small></span></button>`;
   }).join("");
   $("tiles").addEventListener("click",e=>{
     const t=e.target.closest("[data-tile]"); if(!t) return;
@@ -80,7 +80,7 @@
       if (sort==="desc") list.sort((a,b)=>cur(b).precio-cur(a).precio);
       list.sort((x,y)=>!!x.agotado-!!y.agotado);
       if (!list.length) return;
-      html += `<section class="cat" id="${c.id}"><header><h2>${c.t}</h2><span class="n">${list.length}</span></header><p class="sub">${c.s}</p><div class="grid">` +
+      html += `<section class="cat" id="${c.id}"><header><h2>${c.t}${list.every(p=>p.agotado)?` <span class="stamp inl">Sold out</span>`:""}</h2><span class="n">${list.length}</span></header><p class="sub">${c.s}</p><div class="grid">` +
         list.map((p,i)=>`<article class="card${p.agotado?" sold":""}" style="--i:${Math.min(i%8,7)}">
           <div class="ph">${p.agotado?`<span class="stamp" aria-hidden="true">Sold out</span>`:""}${/tiros/.test(p.contenido||"")?`<span class="badge">${p.contenido}</span>`:""}${p.foto?`<button class="zoom" data-zoom="${p.foto}" data-cap="${p.nombre}" aria-label="Ampliar foto de ${p.nombre}"><img src="${p.foto}" alt="${p.nombre}${p.variantes?"":" · "+p.contenido}" width="400" height="400" ${imgN++<4?(imgN===1?'fetchpriority="high"':""):'loading="lazy"'} decoding="async"></button>`:NOFOTO}</div>
           <div class="info"><h3>${p.nombre}</h3>
