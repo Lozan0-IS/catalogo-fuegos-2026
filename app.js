@@ -56,8 +56,8 @@
   // categorías visuales
   const TL={pequenos:"Pequeños","cajas-chicas":"8 a 19 tiros","cajas-medianas":"25 a 49 tiros","cajas-grandes":"Grandes y gigantes",show:"Shows completos"};
   $("tiles").innerHTML = CATS.map(c=>{
-    const l=P.filter(p=>p.cat===c.id), f=l.find(p=>p.foto&&!p.agotado), min=Math.min(...l.filter(p=>!p.agotado).map(p=>p.variantes?Math.min(...p.variantes.map(v=>v.precio)):p.precio));
-    return `<button class="tile" data-tile="${c.id}">${f?`<img src="${f.foto}" alt="" width="400" height="400" loading="lazy" decoding="async">`:""}<span><b>${TL[c.id]}</b><small>${l.length} productos<br>desde <i>${fmt(min)}</i></small></span></button>`;
+    const l=P.filter(p=>p.cat===c.id), f=l.find(p=>p.foto&&!p.agotado)||l.find(p=>p.foto), min=Math.min(...l.filter(p=>!p.agotado).map(p=>p.variantes?Math.min(...p.variantes.map(v=>v.precio)):p.precio));
+    return `<button class="tile" data-tile="${c.id}">${f?`<img src="${f.foto}" alt="" width="400" height="400" loading="lazy" decoding="async">`:""}<span><b>${TL[c.id]}</b><small>${l.length} productos<br>${isFinite(min)?`desde <i>${fmt(min)}</i>`:"<i>Agotado</i>"}</small></span></button>`;
   }).join("");
   $("tiles").addEventListener("click",e=>{
     const t=e.target.closest("[data-tile]"); if(!t) return;
