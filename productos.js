@@ -283,7 +283,8 @@ window.PRODUCTOS = [
   "cat": "cajas-chicas",
   "contenido": "16 tiros",
   "precio": 1600,
-  "foto": "img/p44.webp"
+  "foto": "img/p44.webp",
+  "agotado": true
  },
  {
   "id": "c16-jade",
@@ -291,7 +292,8 @@ window.PRODUCTOS = [
   "cat": "cajas-chicas",
   "contenido": "16 tiros",
   "precio": 1600,
-  "foto": "img/p58.webp"
+  "foto": "img/p58.webp",
+  "agotado": true
  },
  {
   "id": "c16-destino",
