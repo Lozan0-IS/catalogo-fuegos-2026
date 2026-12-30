@@ -296,6 +296,14 @@ window.PRODUCTOS = [
   "agotado": true
  },
  {
+  "id": "c16-diamonds",
+  "nombre": "Caja 16 tiros Dazzling Diamonds",
+  "cat": "cajas-chicas",
+  "contenido": "16 tiros",
+  "precio": 2600,
+  "foto": "img/p81.webp"
+ },
+ {
   "id": "c16-destino",
   "nombre": "Caja 16 tiros Destino Final",
   "cat": "cajas-chicas",
