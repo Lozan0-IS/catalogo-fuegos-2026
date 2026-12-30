@@ -8,6 +8,7 @@
     {id:"cajas-grandes", c:"Grandes", t:"Cajas grandes y gigantes", s:"De 25 a 138 tiros, con cajas gigantes de efecto alto."},
     {id:"show", c:"Shows", t:"Shows completos", s:"De 150 a 500 tiros para cerrar el año en grande."}
   ];
+  CATS.sort((x,y)=>P.filter(p=>p.cat===x.id).every(p=>p.agotado)-P.filter(p=>p.cat===y.id).every(p=>p.agotado));
   const NOFOTO = `<div class="nofoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Foto próximamente</div>`;
   const fmt = n => "RD$" + n.toLocaleString("es-DO");
   const byId = {}, owner = {}, sel = {};
